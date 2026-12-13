@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "commands": [
+    {
+      "id": "manual-merge",
+      "pattern": "^gh pr merge( [^ ]+)* --(admin|auto)(=true)?( |$)",
+      "action": "block",
+      "message": "Do not bypass checks or enable auto-merge. Verify proof for the reviewed head and merge only when authorized."
+    },
+    {
+      "id": "vitest-runner",
+      "pattern": "^bun( --cwd [^ ]+)? test( |$)",
+      "action": "block",
+      "message": "Use bun run test in the owning package. Bare bun test skips the Vitest configuration."
+    },
+    {
+      "id": "factory-mainnet",
+      "pattern": "^(bun (run )?deploy:(arbitrum|base|ethereum|celo)|(bash |sh )?(\\./)?(scripts/)?deploy\\.sh (arbitrum|base|ethereum|celo))( |$)",
+      "action": "block",
+      "message": "Mainnet deployments require a human signer. Rehearse the Foundry script without --broadcast and follow docs/DEPLOYMENT.md."
+    },
+    {
+      "id": "jar-mainnet",
+      "pattern": "^bun (run )?create-jar:arbitrum( |$)",
+      "action": "ask",
+      "message": "Verify the jar plan without broadcasting. A human signs on mainnet after the dry run. The wrapper may broadcast."
+    },
+    {
+      "id": "chain-write",
+      "pattern": "^(?!.* --rpc-url[ =]http://(127\\.0\\.0\\.1|localhost):8545/?( |$))(forge (script|create)( [^ ]+)* --broadcast|cast send)( |$)",
+      "action": "ask",
+      "message": "Confirm the target chain and rehearse without --broadcast. Mainnet signing belongs to the human keystore owner."
+    },
+    {
+      "id": "vercel-production",
+      "pattern": "^vercel( [^ ]+)* --prod( |$)",
+      "action": "ask",
+      "message": "Production follows the reviewed dev to main release. Confirm release authorization before a direct deploy."
+    }
+  ],
+  "paths": [
+    {
+      "id": "policy-review",
+      "glob": ".agents/*.json",
+      "action": "notice",
+      "message": "Review the guard or merge policy diff, including blocked and allowed examples. Keep CODEOWNERS aligned with the tiers."
+    },
+    {
+      "id": "ownership-review",
+      "glob": ".github/CODEOWNERS",
+      "action": "notice",
+      "message": "Check every critical and sensitive path against .agents/merge-policy.json and verify maintainer access."
+    },
+    {
+      "id": "deployment-source",
+      "glob": "client/config/deployments.json",
+      "action": "notice",
+      "message": "Verify network and broadcast data using scripts/sync-deployments.ts before changing the address registry."
+    },
+    {
+      "id": "generated-addresses",
+      "glob": "client/config/deployments.auto.ts",
+      "action": "block",
+      "message": "Regenerate with bun sync:deployment using the verified broadcast and chain ID. Do not hand-edit generated addresses."
+    },
+    {
+      "id": "generated-abi",
+      "glob": "client/generated.ts",
+      "action": "block",
+      "message": "Use bun generate after an ABI change and inspect the resulting diff."
+    },
+    {
+      "id": "jar-rules",
+      "glob": "contracts/src/**",
+      "action": "notice",
+      "message": "Verify jar immutability, claim eligibility, deposit fees and rejection cases against the Foundry tests."
+    }
+  ],
+  "proof": {
+    "commands": [
+      "^bun (run )?(format:check|test:contracts|type-check|build:skip-lint)( |$)"
+    ]
+  }
+}
