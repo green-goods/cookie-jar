@@ -4,6 +4,9 @@ The repository contract for any coding agent (Claude Code, Codex, Cursor). Claud
 points live in `CLAUDE.md`; path-scoped rules in `.claude/rules/`; deep references in
 `.claude/context/`; the deployment runbook in `docs/DEPLOYMENT.md`.
 
+Both tools use the seven coding skills in `.claude/skills/`. Codex discovers that collection
+through the relative `.agents/skills` link. Edit only the canonical files.
+
 ## What this repo is
 
 Cookie Jar is a funding-pool protocol: a factory creates jars that allowlisted or token-gated
@@ -65,7 +68,10 @@ bun create-jar:arbitrum         # jar creation from .env.local inputs (keystore,
 4. Verify: `bun check`, the touched test files, the full suite for the package, a production build
    when routes, config or dependencies changed, `forge build --sizes` when contracts changed.
 5. Review along Standards and Spec axes before shipping (`.claude/skills/review`).
-6. Ship with fresh evidence and current-head CI (`.claude/skills/ship`).
+6. Use `.claude/skills/ship` only through the requested stage. A readiness check leaves files,
+   Git and external records unchanged. A commit request ends with a verified local commit.
+   A push does not authorize opening a PR, and publication does not authorize merging or deploying.
+   Follow the active tool’s commit and PR attribution rules using current session evidence.
 
 ## Change criticality
 
@@ -73,6 +79,27 @@ Critical: `contracts/**`, `client/hooks/jar/**`, `client/lib/jar/**`, `client/co
 anything touching addresses, chain ids, amounts or gates. Sensitive: `client/components/jar/**`,
 `.github/**`, `scripts/**`, dependency manifests. Routine: the rest. See
 `.claude/context/values.md` for what each level requires.
+
+Changes that move funds, change who can claim or touch the multi-sig or Hats tree require the
+user’s explicit go-ahead in the same turn after a dry run. Only a human signs mainnet transactions
+from a Foundry keystore. Follow `.claude/rules/deployment.md` and `docs/DEPLOYMENT.md`.
+
+## Rules and their enforcers
+
+| Rule | Enforcer | Evidence |
+| --- | --- | --- |
+| Use the jar chain, token decimals and intended access gate for every transaction. | Reviewer traces the read and write paths. Client tests cover input conversion and transaction preparation. | `client/__tests__/hooks/jar/createV2CreateArgs.test.ts` and `client/__tests__/hooks/jar/useJarTransactions.test.tsx` |
+| Keep explicit zero fees distinct from the factory default. | Foundry tests for zero, custom and sentinel values | `contracts/test/CookieJarFactory.t.sol` |
+| Route deposits through `deposit()` and keep jar rules immutable. | Contract tests plus review of the client and contract together | `contracts/test/CookieJar.t.sol` and `contracts/src/CookieJar.sol` |
+| Generate deployment addresses and ABIs from their sources. | Shared local file-tool guards block direct edits to `client/config/deployments.auto.ts` and `client/generated.ts`. | `scripts/sync-deployments.ts` and `bun generate` |
+| Use Vitest for client tests. | Claude’s Bash guard and the shared repository command guard block bare `bun test`. | `cd client && bun run test` |
+| Rehearse first and leave mainnet signing to a human. | Local guards flag live commands. The signer verifies the dry run, network, amounts and recipient. | `.claude/rules/deployment.md` and `docs/DEPLOYMENT.md` |
+
+### Pull request proof
+
+Use [the local merge policy](.agents/merge-policy.json) for `dev`. Apply the highest matching tier. Treat addresses, amounts, chain IDs and eligibility as critical everywhere. The policy covers the local client and the shared and stipend packages on `dev`. Check the listed jobs on the current head and `Client and stipend production builds` when present on the target branch. Check `Foundry build, tests and coverage` when the contract workflow selects the paths. Its coverage step is best effort. Slither is advisory.
+
+Use merge commits for authorized merges. Keep auto-merge and branch deletion off. [CODEOWNERS](.github/CODEOWNERS) routes review. Local policy does not configure GitHub protection. [Repository guard rules](.agents/policy.json) require the shared local hooks. Notices request review without blocking edits.
 
 ## Multi-agent and repo safety
 
