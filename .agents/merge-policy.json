@@ -3,6 +3,7 @@
   "mergeMethod": "merge",
   "autoMerge": false,
   "deleteBranchOnMerge": false,
+  "integrationBranch": "dev",
   "adminBypass": false,
   "requiredChecks": [
     "Lint, format and types",
@@ -14,6 +15,10 @@
     "Dependency audit",
     "Contract size and lint"
   ],
+  "release": {
+    "about": "dev is the integration branch: pull requests merge there on proof, by tier, without asking (afo's decision of 18 Dec 2026). main only receives release merges from dev and deploys to Vercel, so a merge into main waits for afo. Mainnet transactions are signed by a human after a dry run.",
+    "approvalAt": ["main"]
+  },
   "tiers": {
     "critical": {
       "about": "Contracts, transaction construction, chain selection, gates, fees and registry generation. Read every affected line and verify amounts, permissions and relevant rejection cases using the repository quality contract.",
