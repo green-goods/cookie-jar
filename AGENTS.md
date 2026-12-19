@@ -70,7 +70,10 @@ bun create-jar:arbitrum         # jar creation from .env.local inputs (keystore,
 5. Review along Standards and Spec axes before shipping (`.claude/skills/review`).
 6. Use `.claude/skills/ship` only through the requested stage. A readiness check leaves files,
    Git and external records unchanged. A commit request ends with a verified local commit.
-   A push does not authorize opening a PR, and publication does not authorize merging or deploying.
+   A push does not authorize opening a PR, and publication does not authorize deploying. A pull
+   request into `dev` is the exception to asking: it merges without further authorization once
+   its tier's proof holds on the current head, the listed jobs are green and every review thread
+   is answered (afo's decision of 18 Dec 2026). A merge into `main` is a release and waits for afo.
    Follow the active tool’s commit and PR attribution rules using current session evidence.
 
 ## Change criticality
