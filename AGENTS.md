@@ -68,7 +68,7 @@ bun create-jar:arbitrum         # jar creation from .env.local inputs (keystore,
 4. Verify: `bun check`, the touched test files, the full suite for the package, a production build
    when routes, config or dependencies changed, `forge build --sizes` when contracts changed.
 5. Review along Standards and Spec axes before shipping (`.claude/skills/review`).
-6. Use `.claude/skills/ship` only through the requested stage. A readiness check leaves files,
+6. Use `.claude/skills/ship-change` only through the requested stage. A readiness check leaves files,
    Git and external records unchanged. A commit request ends with a verified local commit.
    A push does not authorize opening a PR, and publication does not authorize deploying. A pull
    request into `dev` is the exception to asking: it merges without further authorization once

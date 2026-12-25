@@ -1,5 +1,5 @@
 ---
-name: ship
+name: ship-change
 description: Check Cookie Jar readiness, verify a requested local commit or push, or open a pull request and carry it to merged in dev. Stop at the authorized stage.
 disable-model-invocation: true
 argument-hint: "[--dry-run] [--no-commit] [--no-pr] [--base dev]"
