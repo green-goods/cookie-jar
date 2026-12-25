@@ -11,7 +11,7 @@ verification and deployment requirements.
   `deployment.md`.
 - `.claude/context/values.md` is the quality contract and criticality matrix every skill points
   at; `.claude/context/architecture.md` is the codebase map.
-- `.claude/skills/`: `/review`, `/ship`, `/audit` and `/deploy` are user-invoked; `tdd`, `debug`
+- `.claude/skills/`: `/review`, `/ship-change`, `/audit` and `/deploy` are user-invoked; `tdd`, `debug`
   and `research` fire on their own when the task fits.
 - `docs/DEPLOYMENT.md` is the runbook for the live stipend jar.
 - `.claude/launch.json` starts the dev stack for the browser pane (`cookie-jar` = Anvil + seed

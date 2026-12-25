@@ -28,7 +28,7 @@
 				"hooks": [
 					{
 						"type": "command",
-						"command": "echo 'Cookie Jar session. Read CLAUDE.md, then AGENTS.md. Skills: /review /ship /audit /deploy are user-invoked; tdd, debug and research fire on their own. Tests: bun run test, never bun test.'"
+						"command": "echo 'Cookie Jar session. Read CLAUDE.md, then AGENTS.md. Skills: /review /ship-change /audit /deploy are user-invoked; tdd, debug and research fire on their own. Tests: bun run test, never bun test.'"
 					}
 				]
 			}
